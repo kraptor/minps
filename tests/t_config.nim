@@ -9,13 +9,13 @@ import sequtils
 
 import minps/api
 
-proc delete_whitespace(text: string): string =
+proc deleteWhitespace(text: string): string =
   multireplace(
     text, (" ", ""), ("\t", ""), ("\v", ""), ("\r", ""), ("\l", ""), ("\f", "")
   )
 
-const default_config =
-  delete_whitespace""" 
+const defaultConfig =
+  deleteWhitespace""" 
     {
     } 
   """
@@ -26,8 +26,8 @@ suite "Configuration":
 
   test "Default configuration":
     check:
-      c.dump_json() == default_config
+      c.dumpJson() == defaultConfig
 
   test "Configuration load and store is idempotent":
     check:
-      c.dump_json() == Configuration.load_json(default_config).dump_json()
+      c.dumpJson() == Configuration.loadJson(defaultConfig).dumpJson()

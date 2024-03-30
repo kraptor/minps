@@ -7,7 +7,7 @@ import unittest
 
 import minps/api
 
-const git_commit = staticExec("git rev-parse HEAD")
+const gitCommit = staticExec("git rev-parse HEAD")
 
 suite "Version":
   ##[
@@ -29,4 +29,4 @@ suite "Version":
 
   test "VersionBanner is set correctly":
     check:
-      VersionBanner == "MinPS v1.2.3 - git:" & git_commit
+      VersionBanner == "MinPS v1.2.3 - git:" & gitCommit

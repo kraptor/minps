@@ -3,6 +3,9 @@
 # This software is released under the MIT License.
 # https://opensource.org/licenses/MIT
 
+# Force style checks
+switch "styleCheck", "error"
+
 # We want tests to behave as if they were in
 # src folder so we can use normal imports, etc.
 switch "path", "../src"
