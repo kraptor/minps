@@ -11,11 +11,10 @@
   When loaded as a module, it exposes the [MinPS API] directly.
 ]##
 
-# profiler should be enabled asap
-when defined(MINPS_PROFILER):
-  import nimprof
-
 when isMainModule:
+  # include all compile-time checks asap
+  include minps/inc/check
+
   import minps/main
   minps_main()
 
