@@ -12,6 +12,7 @@ bin = @["minps"]
 # Dependencies
 
 requires "nim >= 2.0.2"
+requires "threading == 0.2.0"
 requires "jsony >= 1.1.5"
 requires "cligen >= 1.7.0"
 
@@ -24,7 +25,7 @@ proc postfixBinaries(name: string) =
       mvFile binary.toExe, (binary & name).toExe
 
 let
-  common_options = " --mm:orc -d:MINPS_VERSION:" & version & " "
+  common_options = " -d:MINPS_VERSION:" & version & " "
   # TODO: more options to try in release -d:useMalloc -d:lto
   release_options = " -d:danger -d:strip -d:lto --opt:speed "
 
