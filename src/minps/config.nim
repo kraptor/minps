@@ -12,31 +12,38 @@ import std/syncio
 
 import pkg/jsony
 
-import log
+import log/log
+
+logTopic Config
 
 const DefaultConfigFile* = "minps.cfg"
 
-type Configuration* = object ## Default configuration.
+type Configuration* = ref object ## Default configuration.
   discard
 
-proc dump_json*(self: Configuration, pretty: bool = false): string =
+proc dumpJson*(self: Configuration, pretty: bool = false): string =
   ## Dump configuration as a JSON string.
   if pretty:
     return self.toJson().parseJson().pretty()
-  self.to_json()
+  self.toJson()
 
-proc load_json*(t: typedesc[Configuration], json: string): Configuration =
+proc loadJson*(t: type Configuration, json: string): Configuration =
   ## Load a configuration from a JSON string.
   from_json(json, Configuration)
 
-proc load_file*(t: typedesc[Configuration], json_file: string = DefaultConfigFile): Configuration =
+proc fromFile*(t: type Configuration, jsonFile: string = DefaultConfigFile): Configuration =
   ## Load a configuration from a JSON file.  
-  log "Loading config file: " & json_file
-  var f: File
-  try:
-    f = json_file.open(fmRead)
-    result = load_json(Configuration, f.read_all())
-  except IOError:
-    log LogLevel.Warning, get_current_exception_msg()
-  finally:
-    f.close()
+  log "Loading config file: " & jsonFile
+
+  logIndent:
+    var f: File
+    try:
+      f = jsonFile.open(fmRead)
+      return loadJson(Configuration, f.readAll())
+    except IOError:
+      log Warning, "Config file load error: " & get_current_exception_msg()
+    finally:
+      f.close()
+
+    log Info, "Using default configuration."
+  Configuration()
