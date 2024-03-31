@@ -21,6 +21,7 @@ type
     of WriteMessage:
       level*: LogLevel = NoLevel
       topic*: LogTopic = NoTopic
+      indentation*: uint = 0
       message*: string
       info*: ModuleInfo
     of UseRenderer:

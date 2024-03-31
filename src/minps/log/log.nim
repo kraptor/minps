@@ -43,6 +43,10 @@ var
     ## 
     ## Used when a log message has no specific level. See
     ## [log_set_default_level].
+  logIndentationLevel: uint = 0
+    ## Log indentation level.
+    ## 
+    ## Use [logIndent] template to automatically manage this value
 
 proc asyncLog() {.thread.} =
   ## Function that logs messages asynchronously and run in its own
@@ -68,7 +72,12 @@ proc logImpl(level: LogLevel, topic: LogTopic, message: string, info: ModuleInfo
   ## Log a message with a topic and a log level
   if level.ord <= logMinimumLevel.ord and not (topic in logDisabledTopics):
     logChannel.send Command(
-      command: WriteMessage, level: level, topic: topic, info: info, message: message
+      command: WriteMessage,
+      level: level,
+      topic: topic,
+      info: info,
+      message: message,
+      indentation: logIndentationLevel,
     )
 
 template log*(level: LogLevel, topic: LogTopic, message: string) =
@@ -136,6 +145,12 @@ template log*(level: LogLevel, renderer: string, body: untyped): untyped =
 template log*(level: LogLevel, body: untyped): untyped =
   ## Template to safelyu setup the logging system (only with level)
   log level, "basic", body
+
+template logIndent*(body: untyped): untyped =
+  ## Template that manages indentation levels automatically
+  inc logIndentationLevel
+  body
+  dec logIndentationLevel
 
 template logTopic*(topic: LogTopic) =
   ## Template to generate log calls using specified topic as default

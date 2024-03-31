@@ -16,11 +16,11 @@ when isMainModule:
   include minps/inc/check
 
   import minps/main
-  minps_main()
+  minpsMain()
 
 when not isMainModule:
   ##[
-    When minps is imported as a module, we export the API instead.
+	When minps is imported as a module, we export the API instead.
   ]##
   import minps/api
   export api
