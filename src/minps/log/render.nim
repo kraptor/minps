@@ -23,6 +23,7 @@ proc renderBasic*(c: Command, f: File) =
       " ",
       $c.level,
       " ",
+      "  ".repeat(c.indentation),
       c.message
   else:
     raise new_exception(LogDefect, "Unknown command: " & $c)
@@ -52,6 +53,7 @@ proc renderColor*(c: Command, f: File) =
       " ",
       $c.level,
       " │ ",
+      "  ".repeat(c.indentation),
       c.message
   else:
     raise new_exception(LogDefect, "Unknown command: " & $c)
